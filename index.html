@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM to Inches Fraction Calculator | Glass Industry</title>
+<style>
+  /* ---------- Base Reset ---------- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --blue-primary: #2563eb;
+    --blue-dark: #1d4ed8;
+    --blue-light: #eff6ff;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --bg-page: #f4f7fb;
+    --white: #ffffff;
+    --error: #dc2626;
+    --success: #16a34a;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow-soft: 0 4px 20px rgba(30, 41, 59, 0.06);
+    --shadow-hover: 0 8px 30px rgba(30, 41, 59, 0.1);
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #f4f7fb 0%, #eef2f9 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px;
+  }
+
+  /* ---------- Header ---------- */
+  .app-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .app-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+  }
+
+  .app-header p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 32px;
+    transition: box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* ---------- Form Elements ---------- */
+  .field-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+  }
+
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    color: var(--text-dark);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+    font-family: inherit;
+  }
+
+  input[type="number"]:focus,
+  select:focus {
+    border-color: var(--blue-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+    padding-right: 40px;
+  }
+
+  .error-msg {
+    color: var(--error);
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 8px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .error-msg.show {
+    display: flex;
+  }
+
+  /* ---------- Results ---------- */
+  .results {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .result-box {
+    background: var(--blue-light);
+    border: 1px solid #dbeafe;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .result-box:hover {
+    transform: translateY(-2px);
+  }
+
+  .result-box .r-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+
+  .result-box .r-value {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .final-result {
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    color: var(--white);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+  }
+
+  .final-result .r-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+
+  .final-result .r-value {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  button {
+    flex: 1;
+    padding: 13px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .btn-copy {
+    background: var(--blue-primary);
+    color: var(--white);
+  }
+
+  .btn-copy:hover {
+    background: var(--blue-dark);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  }
+
+  .btn-copy.copied {
+    background: var(--success);
+  }
+
+  .btn-reset {
+    background: var(--white);
+    color: var(--text-dark);
+    border: 1.5px solid var(--border-color);
+  }
+
+  .btn-reset:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  footer span {
+    color: var(--blue-primary);
+    font-weight: 700;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 480px) {
+    .card {
+      padding: 22px;
+    }
+
+    .results {
+      grid-template-columns: 1fr;
+    }
+
+    .final-result .r-value {
+      font-size: 26px;
+    }
+
+    .app-header h1 {
+      font-size: 22px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="app-header">
+    <h1>MM → Inches Fraction Calculator</h1>
+    <p>Precision conversion tool for the Glass Industry</p>
+  </div>
+
+  <div class="card">
+
+    <!-- MM Input -->
+    <div class="field-group">
+      <label for="mmInput">Millimeters (MM)</label>
+      <input type="number" id="mmInput" placeholder="e.g. 1146.0" step="any">
+      <div class="error-msg" id="errorMsg">⚠ Please enter a valid numeric MM value.</div>
+    </div>
+
+    <!-- Accuracy Dropdown -->
+    <div class="field-group">
+      <label for="accuracySelect">Accuracy</label>
+      <select id="accuracySelect">
+        <option value="2">1/2</option>
+        <option value="4">1/4</option>
+        <option value="8">1/8</option>
+        <option value="16" selected>1/16</option>
+        <option value="32">1/32</option>
+        <option value="64">1/64</option>
+        <option value="128">1/128</option>
+        <option value="256">1/256</option>
+      </select>
+    </div>
+
+    <!-- Results -->
+    <div class="results">
+      <div class="result-box">
+        <div class="r-label">Decimal Inches</div>
+        <div class="r-value" id="decimalResult">0.00000"</div>
+      </div>
+      <div class="result-box">
+        <div class="r-label">Whole Inches</div>
+        <div class="r-value" id="wholeResult">0</div>
+      </div>
+      <div class="result-box">
+        <div class="r-label">Fraction</div>
+        <div class="r-value" id="fractionResult">0</div>
+      </div>
+      <div class="result-box">
+        <div class="r-label">Accuracy Used</div>
+        <div class="r-value" id="accuracyResult">1/16</div>
+      </div>
+    </div>
+
+    <div class="final-result">
+      <div class="r-label">Final Result</div>
+      <div class="r-value" id="finalResult">0"</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-copy" id="copyBtn">Copy Result</button>
+      <button class="btn-reset" id="resetBtn">Reset</button>
+    </div>
+
+  </div>
+
+  <footer>Made for <span>Glass Industry</span></footer>
+
+<script>
+  // ---------- Element References ----------
+  const mmInput = document.getElementById('mmInput');
+  const accuracySelect = document.getElementById('accuracySelect');
+  const errorMsg = document.getElementById('errorMsg');
+
+  const decimalResult = document.getElementById('decimalResult');
+  const wholeResult = document.getElementById('wholeResult');
+  const fractionResult = document.getElementById('fractionResult');
+  const accuracyResult = document.getElementById('accuracyResult');
+  const finalResult = document.getElementById('finalResult');
+
+  const copyBtn = document.getElementById('copyBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  // ---------- Helper: Greatest Common Divisor ----------
+  function gcd(a, b) {
+    return b === 0 ? a : gcd(b, a % b);
+  }
+
+  // ---------- Core Calculation Logic ----------
+  function calculate() {
+    const rawValue = mmInput.value.trim();
+    const denominator = parseInt(accuracySelect.value, 10);
+    accuracyResult.textContent = '1/' + denominator;
+
+    // Validation: empty or non-numeric input
+    if (rawValue === '' || isNaN(rawValue)) {
+      showError(true);
+      resetDisplay();
+      return;
+    }
+
+    const mm = parseFloat(rawValue);
+
+    // Validation: negative values not allowed for glass measurements
+    if (mm < 0) {
+      showError(true);
+      resetDisplay();
+      return;
+    }
+
+    showError(false);
+
+    // Step 1: Convert MM to decimal inches
+    const decimalInches = mm / 25.4;
+
+    // Step 2: Separate whole number and fractional part
+    let wholeInches = Math.floor(decimalInches);
+    let fractionalPart = decimalInches - wholeInches;
+
+    // Step 3: Round fractional part to nearest selected accuracy
+    let numerator = Math.round(fractionalPart * denominator);
+
+    // Step 4: Handle rollover (e.g. 16/16 -> next whole inch)
+    if (numerator === denominator) {
+      numerator = 0;
+      wholeInches += 1;
+    }
+
+    // Step 5: Simplify the fraction using GCD
+    let fractionDisplay = '0';
+    if (numerator > 0) {
+      const divisor = gcd(numerator, denominator);
+      const simplifiedNum = numerator / divisor;
+      const simplifiedDen = denominator / divisor;
+      fractionDisplay = simplifiedNum + '/' + simplifiedDen;
+    }
+
+    // Step 6: Build final result string
+    let finalString = '';
+    if (wholeInches === 0 && numerator === 0) {
+      finalString = '0"';
+    } else if (numerator === 0) {
+      finalString = wholeInches + '"';
+    } else if (wholeInches === 0) {
+      finalString = fractionDisplay + '"';
+    } else {
+      finalString = wholeInches + ' ' + fractionDisplay + '"';
+    }
+
+    // ---------- Update Display ----------
+    decimalResult.textContent = decimalInches.toFixed(5) + '"';
+    wholeResult.textContent = wholeInches;
+    fractionResult.textContent = numerator === 0 ? '0' : fractionDisplay;
+    finalResult.textContent = finalString;
+  }
+
+  // ---------- Show / Hide Error ----------
+  function showError(state) {
+    if (state) {
+      errorMsg.classList.add('show');
+      mmInput.style.borderColor = 'var(--error)';
+    } else {
+      errorMsg.classList.remove('show');
+      mmInput.style.borderColor = '';
+    }
+  }
+
+  // ---------- Reset Display Values ----------
+  function resetDisplay() {
+    decimalResult.textContent = '0.00000"';
+    wholeResult.textContent = '0';
+    fractionResult.textContent = '0';
+    finalResult.textContent = '0"';
+  }
+
+  // ---------- Copy Result to Clipboard ----------
+  function copyResult() {
+    const text = finalResult.textContent;
+
+    if (!text || text === '0"') return;
+
+    navigator.clipboard.writeText(text).then(() => {
+      copyBtn.textContent = 'Copied ✓';
+      copyBtn.classList.add('copied');
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Result';
+        copyBtn.classList.remove('copied');
+      }, 1500);
+    }).catch(() => {
+      // Fallback for older browsers
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      copyBtn.textContent = 'Copied ✓';
+      copyBtn.classList.add('copied');
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Result';
+        copyBtn.classList.remove('copied');
+      }, 1500);
+    });
+  }
+
+  // ---------- Reset Form ----------
+  function resetForm() {
+    mmInput.value = '';
+    accuracySelect.value = '16';
+    showError(false);
+    resetDisplay();
+    accuracyResult.textContent = '1/16';
+    mmInput.focus();
+  }
+
+  // ---------- Event Listeners (Auto Update) ----------
+  mmInput.addEventListener('input', calculate);
+  accuracySelect.addEventListener('change', calculate);
+  copyBtn.addEventListener('click', copyResult);
+  resetBtn.addEventListener('click', resetForm);
+
+  // ---------- Initial State ----------
+  resetDisplay();
+</script>
+
+</body>
+</html>
